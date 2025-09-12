@@ -59,6 +59,20 @@ def get_alumno(id):
         "carrera": alumno.carrera,
         "fecha_registro": alumno.fecha_registro
     })
+# Crear un alumno
+@app.route('/alumnos', methods=['POST'])
+def crear_alumno():
+    data = request.get_json()
+    nuevo_alumno = Alumno(
+        nombre=data['nombre'],
+        apellido=data['apellido'],
+        edad=data['edad'],
+        carrera=data['carrera']
+    )
+    db.session.add(nuevo_alumno)
+    db.session.commit()
+    return jsonify({"mensaje": "Alumno creado con éxito"}), 201
+
 
 if __name__ == '__main__':
     app.run(debug=True)
