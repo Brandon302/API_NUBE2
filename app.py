@@ -87,5 +87,13 @@ def editar_alumno(id):
     db.session.commit()
     return jsonify({"mensaje": "Alumno actualizado con éxito"})
 
+# Eliminar un alumno
+@app.route('/alumnos/<int:id>', methods=['DELETE'])
+def eliminar_alumno(id):
+    alumno = Alumno.query.get_or_404(id)
+    db.session.delete(alumno)
+    db.session.commit()
+    return jsonify({"mensaje": "Alumno eliminado con éxito"})
+
 if __name__ == '__main__':
     app.run(debug=True)
