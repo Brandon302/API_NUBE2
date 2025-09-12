@@ -73,6 +73,19 @@ def crear_alumno():
     db.session.commit()
     return jsonify({"mensaje": "Alumno creado con éxito"}), 201
 
+# Editar un alumno
+@app.route('/alumnos/<int:id>', methods=['PUT'])
+def editar_alumno(id):
+    alumno = Alumno.query.get_or_404(id)
+    data = request.get_json()
+
+    alumno.nombre = data.get('nombre', alumno.nombre)
+    alumno.apellido = data.get('apellido', alumno.apellido)
+    alumno.edad = data.get('edad', alumno.edad)
+    alumno.carrera = data.get('carrera', alumno.carrera)
+
+    db.session.commit()
+    return jsonify({"mensaje": "Alumno actualizado con éxito"})
 
 if __name__ == '__main__':
     app.run(debug=True)
